@@ -1,0 +1,397 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    background-color: #fdfaf6;
+}
+
+/* Colores personalizados basados en tu boceto */
+.texto-cafe { color: #6b4027; }
+.texto-rosa { color: #c45475; }
+.texto-celeste { color: #0481c9; }
+
+/* Tipografías */
+.fuente-cursiva {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+p, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.contenedor-principal {
+    position: relative;
+    width: 100%;
+    max-width: 600px; /* Tamaño ideal para celular */
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.imagen-fondo {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.capa-contenido {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 15% 10%; 
+}
+
+/* Contenedor Flex para distribuir todo el contenido verticalmente */
+.invitacion-textos {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Distribuye el espacio uniformemente */
+    align-items: center;
+    height: 100%;
+    text-align: center;
+}
+
+/* --- ESTILOS DE CADA SECCIÓN --- */
+
+.seccion-titulo .titulo-principal {
+    font-family: 'Playfair Display', serif; /* Esta es la fuente elegante de tu foto */
+    font-size: 2.8rem; /* Tamaño mucho más grande */
+    font-weight: 400; /* Letra un poco más fina */
+    line-height: 1; /* Junta las dos líneas para que no quede tanto espacio entre ellas */
+    letter-spacing: 1px;
+    margin-bottom: 0px; 
+}
+
+/* Cajas para las fotos temporales */
+.caja-foto {
+    width: 280px;
+    height: 320px;
+    border: 2px dashed #6b4e3d;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.4);
+    color: #6b4e3d;
+    font-weight: bold;
+    margin: 10px 0;
+}
+.caja-foto.eco {
+    width: 250px;
+    height: 180px;
+}
+
+.seccion-mensaje p {
+    font-family: 'Playfair Display', serif; /* Mantenemos la fuente elegante */
+    font-size: 1.1rem; /* Un poco más grande */
+    font-weight: 600; /* Letra más gruesa (tipo bold) */
+    text-transform: uppercase; /* Convierte todo el texto a MAYÚSCULAS automáticamente */
+    line-height: 1.6; /* Un buen espacio entre cada línea para que respire */
+    letter-spacing: 1.5px; /* Separación elegante entre las letras */
+    font-style: normal; /* Quitamos la cursiva que tenía antes */
+    padding: 0 10px; /* Un pequeño margen a los lados para que no choque con los globos */
+}
+
+.color-nino { 
+    color: #0481c9; /* Celeste pastel de la imagen */
+} 
+
+.color-o { 
+    color: #68472a; /* Café clarito/dorado de la imagen */
+}   
+
+.color-nina { 
+    color: #c45475; /* Rosa pastel clásico de la imagen */
+} 
+
+.fuente-pregunta {
+    font-family: 'Pinyon Script', cursive; /* Nueva fuente más elegante y fina */
+    font-size: 4.5rem; /* Un poco más grande para compensar el trazo fino */
+    font-weight: 400;
+    margin: 15px 0;
+    line-height: 1;
+    /* Sombras extremadamente sutiles para darle cuerpo sin ensuciar el diseño */
+    text-shadow: 0px 0px 1px rgba(255, 255, 255, 0.8); 
+}
+
+.texto-clasico {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.seccion-invitacion p.texto-clasico {
+    margin-top: 5px;
+    line-height: 1.4;
+    background-color: rgba(255, 255, 255, 0.65); /* Fondo blanco al 65% de opacidad */
+    padding: 10px 20px; /* Espacio interior para que no quede apretado */
+    border-radius: 15px 15px 0 0; /* Bordes redondeados arriba */
+    margin-bottom: 0; /* Lo pegamos a la fecha */
+    backdrop-filter: blur(2px); /* Difumina ligeramente los globos de atrás */
+}
+
+.seccion-fecha {
+    /* Quitamos los bordes generales que tenías antes */
+    border: none; 
+    padding: 0;
+    width: 90%;
+    margin: 10px 0;
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: 10px 20px 20px 20px;
+    border-radius: 0 0 15px 15px; /* Bordes redondeados abajo */
+    margin-top: 0; /* Lo pegamos a la invitación */
+    width: 90%;
+    backdrop-filter: blur(2px);
+}
+
+.seccion-fecha .mes {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    margin-bottom: 5px;
+}
+
+.contenedor-dia-hora {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px; /* Espacio entre el sábado, el 04 y la hora */
+    width: 100%;
+}
+
+.dia-semana, .hora-evento {
+    /* Agregamos las líneas superior e inferior solo a los textos laterales */
+    border-top: 1px solid #35241a;
+    border-bottom: 1px solid #35241a;
+    padding: 5px 0;
+    font-size: 1rem;
+    flex: 1; /* Permite que las líneas se estiren a los lados equilibradamente */
+}
+
+.numero-dia {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; /* El número gigante */
+    line-height: 1;
+    font-weight: 400;
+    color: #ca772e; /* Un tono un poco más claro/dorado como en tu imagen de referencia */
+}
+
+/* --- ESTILOS DE DIRECCIÓN --- */
+.seccion-ubicacion h3 {
+    font-weight: 400; /* Letra bien negrita */
+    letter-spacing: 1.5px;
+    color: #4a3324; /* Un tono café un poco más oscuro y formal */
+    margin-bottom: 0px;
+}
+
+/* Botón de Ubicación */
+.btn-cafe {
+    display: inline-block;
+    background-color: #6b4e3d;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    margin-top: 0px;
+    transition: transform 0.2s;
+}
+.btn-cafe:hover {
+    transform: scale(1.05);
+}
+
+.seccion-dresscode p {
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    font-weight: 600; /* Engrosamos toda la oración para que no se pierda */
+    line-height: 1.6;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 1), 
+                 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+.seccion-regalo {
+    margin-bottom: 10px;
+    margin-top: 5px;
+    line-height: 1.4;
+    background-color: rgba(255, 255, 255, 0.65); /* Fondo blanco al 65% de opacidad */
+    padding: 10px 20px; /* Espacio interior para que no quede apretado */
+    border-radius: 15px 15px 0 0; /* Bordes redondeados arriba */
+    margin-bottom: 0; /* Lo pegamos a la fecha */
+    backdrop-filter: blur(2px); /* Difumina ligeramente los globos de atrás */
+}
+.icono-regalo {
+    font-size: 2rem;
+}
+.seccion-regalo p {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Botoncito de música flotante */
+.btn-musica {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.foto-principal {
+    width: 80%; /* Ocupará el 80% del ancho disponible en el celular */
+    max-width: 280px; /* Tamaño máximo para que no se vea exagerada en pantallas grandes */
+    height: 320px;
+    border-radius: 15px; /* Bordes redondeados suaves */
+    margin: 0px 0; /* Espacio arriba y abajo */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15); /* Sombra elegante para que resalte del fondo */
+    border: 4px solid rgba(255, 255, 255, 0.7); /* Un pequeño marco blanco semitransparente */
+    object-fit: cover; /* Evita que la foto se deforme */
+}
+
+/* --- GALERÍA DE ECOGRAFÍAS --- */
+.galeria-eco {
+    position: relative;
+    width: 80%;
+    max-width: 280px;
+    height: 200px;
+    
+    /* Agrega estas dos líneas */
+    min-height: 200px; /* Garantiza que siempre mida 200px de alto */
+    flex-shrink: 0; /* Prohíbe que Flexbox aplaste este contenedor */
+    
+    margin: 15px 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    border: 4px solid rgba(255, 255, 255, 0.7);
+    overflow: hidden; 
+}
+
+.foto-eco {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0; /* Ambas fotos están ocultas por defecto */
+    transition: opacity 1s ease-in-out; /* Esta es la magia: transición suave de 1 segundo */
+}
+
+.foto-eco.activa {
+    opacity: 1; /* Solo la foto con la clase 'activa' se vuelve visible */
+    z-index: 1;
+}
+
+/* --- SECCIÓN DE CONFIRMACIÓN --- */
+.seccion-confirmacion {
+    margin-top: 15px;
+    margin-bottom: 40px; /* Da un poco de aire al final de la página */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.texto-confirma {
+    font-family: 'Playfair Display', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+/* Diseño del botón de contacto */
+.btn-confirmar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #6b4e3d; /* Mantiene la paleta café de la invitación */
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 30px; /* Forma redondeada tipo píldora */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(107, 78, 61, 0.3); /* Sombra suave para darle volumen */
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-confirmar:hover {
+    transform: scale(1.05); /* Pequeño efecto al tocarlo o pasar el mouse */
+    background-color: #5a4031;
+}
+
+/* El mensaje final en cursiva */
+.te-esperamos {
+    font-size: 3.5rem; /* Letra grande para cerrar con impacto */
+    line-height: 1;
+    margin-top: 5px;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* --- AJUSTES PARA CELULAR (Evitar que se monte el texto) --- */
+@media (max-width: 600px) {
+    .capa-contenido {
+        /* Usamos porcentajes para que el padding respire según la pantalla */
+        padding: 8% 5% 4% 5%; 
+    }
+
+    .invitacion-textos {
+        /* Distribuimos el espacio de forma matemática para evitar desbordes */
+        justify-content: space-evenly; 
+        height: 100%;
+        gap: 0; 
+    }
+
+    .invitacion-textos > div {
+        /* Cambiamos a 1 para permitir una compresión mínima si el celular es muy corto */
+        flex-shrink: 1; 
+        margin: 0 !important;
+    }
+
+    /* TIPOGRAFÍA FLUIDA CON CLAMP: clamp(mínimo, ideal_fluido, máximo)
+       Mantiene el tamaño máximo que te gustó en iPhone, pero permite reducirse en el Redmi */
+    .seccion-titulo .titulo-principal { font-size: clamp(1.4rem, 6.5vw, 2.1rem); line-height: 1; }
+    .fuente-cursiva { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+    .fuente-pregunta { font-size: clamp(2.2rem, 10vw, 3.2rem); }
+    .te-esperamos { font-size: clamp(1.8rem, 8vw, 2.8rem); margin-top: 2%; }
+    
+    .seccion-mensaje p { 
+        font-size: clamp(0.7rem, 3.5vw, 0.85rem); 
+        line-height: 1.3; 
+        padding: 0 2%;
+    }
+
+    /* Otros textos de la invitación también deben ser fluidos */
+    .seccion-invitacion h3 { font-size: clamp(0.9rem, 4vw, 1.3rem); }
+    .seccion-invitacion p { font-size: clamp(0.7rem, 3vw, 0.85rem); }
+    
+    .seccion-fecha { padding: 2% 0; width: 90%; }
+    .seccion-fecha .mes { font-size: clamp(0.8rem, 3.5vw, 1rem); }
+    .seccion-fecha .dia-hora { font-size: clamp(0.9rem, 4vw, 1.1rem); }
+    
+    /* Adaptamos la altura de la galería a un porcentaje del ancho (vw) */
+    .galeria-eco {
+        height: clamp(110px, 35vw, 160px);
+        min-height: 160px; /* Eliminamos el bloqueo fijo que causaba el corte */
+        width: 45vw;
+        margin: 0;
+    }
+
+    .seccion-confirmacion {
+        margin-top: 1%;
+        margin-bottom: 2%;
+    }
+}
